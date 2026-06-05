@@ -1,0 +1,99 @@
+<!--pages/match-detail/match-detail.wxml-->
+<view class="container">
+  <!-- 比赛信息 -->
+  <view class="match-header">
+    <view class="season-info">{{match.season}} 第{{match.round}}轮</view>
+    <view class="match-time">{{match.date}} {{match.time}}</view>
+  </view>
+
+  <!-- 对阵 -->
+  <view class="teams-section">
+    <view class="team">
+      <view class="team-logo">🏠</view>
+      <view class="team-name">{{match.homeTeam}}</view>
+      <view class="team-rank" wx:if="{{match.homeRank}}">联赛排名: {{match.homeRank}}</view>
+    </view>
+    <view class="vs">VS</view>
+    <view class="team away">
+      <view class="team-logo">✈️</view>
+      <view class="team-name">{{match.awayTeam}}</view>
+      <view class="team-rank" wx:if="{{match.awayRank}}">联赛排名: {{match.awayRank}}</view>
+    </view>
+  </view>
+
+  <!-- 赔率板块 -->
+  <view class="odds-section">
+    <!-- 欧赔胜平负 -->
+    <view class="odds-card">
+      <view class="odds-title">📊 欧赔胜平负</view>
+      <view class="odds-row">
+        <view class="odds-item">
+          <text class="odds-label">主胜</text>
+          <text class="odds-value">{{match.homeOdds}}</text>
+        </view>
+        <view class="odds-item">
+          <text class="odds-label">平局</text>
+          <text class="odds-value">{{match.drawOdds}}</text>
+        </view>
+        <view class="odds-item">
+          <text class="odds-label">客胜</text>
+          <text class="odds-value">{{match.awayOdds}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 亚洲让球盘 -->
+    <view class="odds-card">
+      <view class="odds-title">🎯 亚洲让球盘</view>
+      <view class="odds-row">
+        <view class="odds-item">
+          <text class="odds-label">让球</text>
+          <text class="odds-value handicap">{{match.handicap}}</text>
+        </view>
+        <view class="odds-item">
+          <text class="odds-label">上盘</text>
+          <text class="odds-value">{{match.handicapHomeOdds}}</text>
+        </view>
+        <view class="odds-item">
+          <text class="odds-label">下盘</text>
+          <text class="odds-value">{{match.handicapAwayOdds}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 大小球 -->
+    <view class="odds-card">
+      <view class="odds-title">⚽ 大小球</view>
+      <view class="odds-row">
+        <view class="odds-item">
+          <text class="odds-label">盘口</text>
+          <text class="odds-value">{{match.overUnderLine}}</text>
+        </view>
+        <view class="odds-item">
+          <text class="odds-label">大球</text>
+          <text class="odds-value">{{match.overOdds}}</text>
+        </view>
+        <view class="odds-item">
+          <text class="odds-label">小球</text>
+          <text class="odds-value">{{match.underOdds}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 参考过往数据按钮 -->
+  <view class="predict-section">
+    <button class="predict-btn" bindtap="predictWithHistory">
+      <text class="btn-icon">🔮</text>
+      <text>参考过往数据</text>
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-mask">
+    <view class="loading-content">
+      <text class="loading-icon">⏳</text>
+      <text>正在分析历史数据...</text>
+    </view>
+  </view>
+</view>

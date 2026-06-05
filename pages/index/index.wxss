@@ -1,0 +1,143 @@
+/* pages/index/index.wxss */
+.container {
+  padding: 0 0 40rpx 0;
+}
+
+.banner {
+  background: linear-gradient(135deg, #390039 0%, #6a006a 100%);
+  padding: 60rpx 40rpx;
+  color: #fff;
+}
+
+.banner-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.banner-desc {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.quick-entry {
+  display: flex;
+  background-color: #fff;
+  padding: 30rpx 20rpx;
+  margin: -30rpx 20rpx 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.entry-item {
+  flex: 1;
+  text-align: center;
+}
+
+.entry-icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.entry-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.stats-item {
+  width: 50%;
+  text-align: center;
+  padding: 20rpx 0;
+  box-sizing: border-box;
+}
+
+.stats-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #390039;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.match-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.match-item:last-child {
+  border-bottom: none;
+}
+
+.match-date {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.team-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.team-name.winner {
+  color: #390039;
+  font-weight: bold;
+}
+
+.match-score {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  padding: 0 20rpx;
+}
+
+.match-season {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.team-item {
+  width: 50%;
+  padding: 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.team-item:nth-child(odd) {
+  border-right: 1rpx solid #f0f0f0;
+}
+
+.team-item .team-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.team-item .team-stats {
+  font-size: 24rpx;
+  color: #999;
+}

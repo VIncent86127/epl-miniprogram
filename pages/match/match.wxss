@@ -1,0 +1,221 @@
+/* pages/match/match.wxss */
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+.filter-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.picker-item {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.picker-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.picker-value {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #333;
+  margin: 0 10rpx;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.search-box {
+  display: flex;
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.search-box input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.search-btn {
+  background-color: #390039;
+  color: #fff;
+  padding: 10rpx 30rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.match-list {
+  margin-top: 10rpx;
+}
+
+.match-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.match-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+
+.team {
+  flex: 1;
+  text-align: center;
+}
+
+.team.home {
+  text-align: left;
+}
+
+.team.away {
+  text-align: right;
+}
+
+.team-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.team.winner .team-name {
+  color: #390039;
+}
+
+.team-record {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.score-section {
+  text-align: center;
+  padding: 0 20rpx;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.score-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.score-divider {
+  font-size: 40rpx;
+  color: #999;
+  margin: 0 10rpx;
+}
+
+.home-win .score-num:first-child {
+  color: #390039;
+}
+
+.away-win .score-num:last-child {
+  color: #390039;
+}
+
+.result-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 4rpx;
+  font-size: 22rpx;
+}
+
+.tag-win {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.tag-draw {
+  background-color: #fff3e0;
+  color: #ef6c00;
+}
+
+.tag-loss {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.match-footer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.match-stats {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #390039;
+  font-size: 28rpx;
+}
+
+.loading {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}
+
+.loading-spinner {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid #f0f0f0;
+  border-top-color: #390039;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20rpx;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  color: #999;
+}

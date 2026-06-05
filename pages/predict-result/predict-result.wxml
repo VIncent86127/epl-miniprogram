@@ -1,0 +1,89 @@
+<!--pages/predict-result/predict-result.wxml-->
+<view class="container">
+  <!-- 当前比赛信息 -->
+  <view class="current-match">
+    <view class="match-teams">
+      <text class="team-name">{{homeTeam}}</text>
+      <text class="vs">VS</text>
+      <text class="team-name">{{awayTeam}}</text>
+    </view>
+    <view class="match-odds">
+      <text>欧赔: {{homeOdds}} / {{drawOdds}} / {{awayOdds}}</text>
+    </view>
+  </view>
+
+  <!-- 预测统计 -->
+  <view class="predict-summary">
+    <view class="summary-title">📊 相似比赛统计</view>
+    <view class="summary-stats">
+      <view class="stat-item win">
+        <text class="stat-percent">{{winPercent}}%</text>
+        <text class="stat-label">主胜</text>
+      </view>
+      <view class="stat-item draw">
+        <text class="stat-percent">{{drawPercent}}%</text>
+        <text class="stat-label">平局</text>
+      </view>
+      <view class="stat-item lose">
+        <text class="stat-percent">{{losePercent}}%</text>
+        <text class="stat-label">客胜</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 相似比赛列表 -->
+  <view class="similar-matches">
+    <view class="section-title">🔮 最相似的{{similarMatches.length}}场比赛</view>
+    
+    <view wx:if="{{loading}}" class="loading">分析中...</view>
+    <view wx:elif="{{similarMatches.length === 0}}" class="empty">未找到相似比赛</view>
+    
+    <view wx:else>
+      <view class="match-item" wx:for="{{similarMatches}}" wx:key="id" bindtap="viewHistory" data-match="{{item}}">
+        <view class="match-rank">
+          <text class="rank-num">{{index + 1}}</text>
+          <text class="similarity">相似度 {{item.similarity}}%</text>
+        </view>
+        
+        <view class="match-info">
+          <view class="match-row">
+            <text class="match-season">{{item.season}}</text>
+            <text class="match-date">{{item.date}}</text>
+          </view>
+          <view class="match-teams-row">
+            <text class="team {{item.result === 'H' ? 'winner' : ''}}">{{item.homeTeam}}</text>
+            <text class="score">{{item.homeGoals}} - {{item.awayGoals}}</text>
+            <text class="team {{item.result === 'A' ? 'winner' : ''}}">{{item.awayTeam}}</text>
+          </view>
+        </view>
+        
+        <view class="match-detail">
+          <view class="detail-row">
+            <text class="label">当时赔率:</text>
+            <text class="value">{{item.homeOdds}} / {{item.drawOdds}} / {{item.awayOdds}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">当时排名:</text>
+            <text class="value">{{item.homeRank}} vs {{item.awayRank}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">近期战绩:</text>
+            <text class="value">{{item.homeRecent}} vs {{item.awayRecent}}</text>
+          </view>
+          <view class="detail-row" wx:if="{{item.h2h}}">
+            <text class="label">交锋记录:</text>
+            <text class="value">{{item.h2h}}</text>
+          </view>
+          <view class="detail-row" wx:if="{{item.overUnder}}">
+            <text class="label">大小球:</text>
+            <text class="value">{{item.overUnderLine}} {{item.overUnderResult}}</text>
+          </view>
+        </view>
+        
+        <view class="view-detail">
+          <text>查看详情 →</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

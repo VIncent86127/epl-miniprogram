@@ -1,0 +1,78 @@
+<!--pages/match/match.wxml-->
+<view class="container">
+  <!-- 筛选条件 -->
+  <view class="filter-section">
+    <picker mode="selector" range="{{seasons}}" value="{{seasonIndex}}" bindchange="onSeasonChange">
+      <view class="picker-item">
+        <text class="picker-label">赛季</text>
+        <text class="picker-value">{{seasons[seasonIndex]}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+
+    <picker mode="selector" range="{{teams}}" range-key="name_cn" value="{{teamIndex}}" bindchange="onTeamChange">
+      <view class="picker-item">
+        <text class="picker-label">球队</text>
+        <text class="picker-value">{{teams[teamIndex].name_cn || '全部'}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input type="text" placeholder="搜索球队名称..." value="{{searchText}}" bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 比赛列表 -->
+  <view class="match-list">
+    <view wx:if="{{loading}}" class="loading">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:elif="{{matches.length === 0}}" class="empty-state">
+      <text>暂无比赛数据</text>
+    </view>
+
+    <block wx:else>
+      <view class="match-card" wx:for="{{matches}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+        <view class="match-header">
+          <text class="match-season">{{item.season}}</text>
+          <text class="match-date">{{item.date}}</text>
+        </view>
+        <view class="match-body">
+          <view class="team home {{item.result === 'H' ? 'winner' : ''}}">
+            <text class="team-name">{{item.home_team_cn || item.home_team}}</text>
+            <text class="team-record">{{item.home_wins}}胜 {{item.home_draws}}平 {{item.home_losses}}负</text>
+          </view>
+          <view class="score-section">
+            <view class="score {{item.result === 'H' ? 'home-win' : item.result === 'A' ? 'away-win' : 'draw'}}">
+              <text class="score-num">{{item.home_goals}}</text>
+              <text class="score-divider">-</text>
+              <text class="score-num">{{item.away_goals}}</text>
+            </view>
+            <text class="result-tag {{item.result === 'H' ? 'tag-win' : item.result === 'A' ? 'tag-loss' : 'tag-draw'}}">
+              {{item.result === 'H' ? '主胜' : item.result === 'A' ? '客胜' : '平局'}}
+            </text>
+          </view>
+          <view class="team away {{item.result === 'A' ? 'winner' : ''}}">
+            <text class="team-name">{{item.away_team_cn || item.away_team}}</text>
+            <text class="team-record">{{item.away_wins}}胜 {{item.away_draws}}平 {{item.away_losses}}负</text>
+          </view>
+        </view>
+        <view class="match-footer">
+          <text class="match-stats">射门: {{item.home_shots}} - {{item.away_shots}}</text>
+          <text class="match-stats">射正: {{item.home_shots_on_target}} - {{item.away_shots_on_target}}</text>
+          <text class="match-stats">角球: {{item.home_corners}} - {{item.away_corners}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{hasMore && !loading}}" class="load-more" bindtap="loadMore">
+    加载更多
+  </view>
+</view>

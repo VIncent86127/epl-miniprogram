@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/match/match",
+    "pages/match-detail/match-detail",
+    "pages/team/team",
+    "pages/predict/predict",
+    "pages/predict-result/predict-result",
+    "pages/history-detail/history-detail",
+    "pages/stats/stats"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#390039",
+    "navigationBarTitleText": "英超数据分析",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#390039",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/match/match",
+        "text": "比赛",
+        "iconPath": "images/match.png",
+        "selectedIconPath": "images/match-active.png"
+      },
+      {
+        "pagePath": "pages/team/team",
+        "text": "球队",
+        "iconPath": "images/team.png",
+        "selectedIconPath": "images/team-active.png"
+      },
+      {
+        "pagePath": "pages/predict/predict",
+        "text": "预测",
+        "iconPath": "images/predict.png",
+        "selectedIconPath": "images/predict-active.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计",
+        "iconPath": "images/stats.png",
+        "selectedIconPath": "images/stats-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

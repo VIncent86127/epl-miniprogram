@@ -1,0 +1,98 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 欢迎横幅 -->
+  <view class="banner">
+    <view class="banner-title">英超预测</view>
+    <view class="banner-desc">基于10年历史数据 · 智能赔率分析</view>
+  </view>
+
+  <!-- 当前赛季选择 -->
+  <view class="season-selector">
+    <picker mode="selector" range="{{seasons}}" value="{{seasonIndex}}" bindchange="onSeasonChange">
+      <view class="picker-btn">
+        <text>{{seasons[seasonIndex] || '选择赛季'}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 最近比赛日 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-title">📅 最近比赛日</view>
+      <view class="card-date">{{nearestMatchDate}}</view>
+    </view>
+    
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+    <view wx:elif="{{upcomingMatches.length === 0}}" class="empty-state">暂无比赛数据</view>
+    <view wx:else>
+      <view class="match-card" wx:for="{{upcomingMatches}}" wx:key="id" bindtap="goToMatchDetail" data-match="{{item}}">
+        <view class="match-header">
+          <text class="match-round">{{item.round || '第' + item.matchday + '轮'}}</text>
+          <text class="match-time">{{item.time || '待定'}}</text>
+        </view>
+        <view class="match-teams">
+          <view class="team">
+            <text class="team-name">{{item.homeTeam}}</text>
+            <text class="team-rank" wx:if="{{item.homeRank}}">排名 {{item.homeRank}}</text>
+          </view>
+          <view class="vs">VS</view>
+          <view class="team">
+            <text class="team-name">{{item.awayTeam}}</text>
+            <text class="team-rank" wx:if="{{item.awayRank}}">排名 {{item.awayRank}}</text>
+          </view>
+        </view>
+        <view class="match-odds">
+          <view class="odds-item">
+            <text class="odds-label">主胜</text>
+            <text class="odds-value">{{item.homeOdds || '-'}}</text>
+          </view>
+          <view class="odds-item">
+            <text class="odds-label">平局</text>
+            <text class="odds-value">{{item.drawOdds || '-'}}</text>
+          </view>
+          <view class="odds-item">
+            <text class="odds-label">客胜</text>
+            <text class="odds-value">{{item.awayOdds || '-'}}</text>
+          </view>
+        </view>
+        <view class="predict-btn">
+          <text>参考过往数据 →</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按轮次浏览 -->
+  <view class="card">
+    <view class="card-title">📊 按轮次浏览</view>
+    <view class="round-selector">
+      <view class="round-item" wx:for="{{rounds}}" wx:key="*this" bindtap="goToRound" data-round="{{item}}">
+        <text>第{{item}}轮</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="card">
+    <view class="card-title">📈 数据概览</view>
+    <view class="stats-grid">
+      <view class="stats-item">
+        <view class="stats-value">{{totalMatches}}</view>
+        <view class="stats-label">历史比赛</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-value">{{totalSeasons}}</view>
+        <view class="stats-label">赛季数据</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-value">{{totalTeams}}</view>
+        <view class="stats-label">球队数量</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-value">{{accuracy}}%</view>
+        <view class="stats-label">预测准确率</view>
+      </view>
+    </view>
+  </view>
+</view>

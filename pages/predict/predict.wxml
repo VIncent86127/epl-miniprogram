@@ -1,0 +1,122 @@
+<!--pages/predict/predict.wxml-->
+<view class="container">
+  <!-- 比赛预测标题 -->
+  <view class="page-header">
+    <text class="header-title">🎯 比赛预测</text>
+    <text class="header-desc">基于历史数据的智能分析</text>
+  </view>
+
+  <!-- 选择比赛 -->
+  <view class="predict-form">
+    <view class="form-item">
+      <text class="form-label">主队</text>
+      <picker mode="selector" range="{{teams}}" range-key="name_cn" value="{{homeTeamIndex}}" bindchange="onHomeTeamChange">
+        <view class="picker-box">
+          <text class="picker-value">{{teams[homeTeamIndex].name_cn || '请选择'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="vs-text">VS</view>
+
+    <view class="form-item">
+      <text class="form-label">客队</text>
+      <picker mode="selector" range="{{teams}}" range-key="name_cn" value="{{awayTeamIndex}}" bindchange="onAwayTeamChange">
+        <view class="picker-box">
+          <text class="picker-value">{{teams[awayTeamIndex].name_cn || '请选择'}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <button class="predict-btn" bindtap="doPredict" disabled="{{!canPredict || predicting}}">
+      {{predicting ? '分析中...' : '开始预测'}}
+    </button>
+  </view>
+
+  <!-- 预测结果 -->
+  <view class="predict-result" wx:if="{{prediction}}">
+    <view class="result-header">
+      <text class="result-title">📊 预测结果</text>
+    </view>
+
+    <!-- 胜平负概率 -->
+    <view class="probability-section">
+      <view class="probability-item">
+        <text class="probability-label">主胜</text>
+        <view class="probability-bar-container">
+          <view class="probability-bar home" style="width: {{prediction.homeWinProb}}%;"></view>
+        </view>
+        <text class="probability-value">{{prediction.homeWinProb}}%</text>
+      </view>
+      <view class="probability-item">
+        <text class="probability-label">平局</text>
+        <view class="probability-bar-container">
+          <view class="probability-bar draw" style="width: {{prediction.drawProb}}%;"></view>
+        </view>
+        <text class="probability-value">{{prediction.drawProb}}%</text>
+      </view>
+      <view class="probability-item">
+        <text class="probability-label">客胜</text>
+        <view class="probability-bar-container">
+          <view class="probability-bar away" style="width: {{prediction.awayWinProb}}%;"></view>
+        </view>
+        <text class="probability-value">{{prediction.awayWinProb}}%</text>
+      </view>
+    </view>
+
+    <!-- 预测比分 -->
+    <view class="score-prediction">
+      <text class="prediction-label">预测比分</text>
+      <view class="predicted-score">
+        <text class="score-team">{{prediction.homeTeam}}</text>
+        <text class="score-numbers">{{prediction.predictedScore}}</text>
+        <text class="score-team">{{prediction.awayTeam}}</text>
+      </view>
+    </view>
+
+    <!-- 分析依据 -->
+    <view class="analysis-section">
+      <text class="analysis-title">📝 分析依据</text>
+      <view class="analysis-item" wx:for="{{prediction.analysisPoints}}" wx:key="index">
+        <text class="analysis-bullet">•</text>
+        <text class="analysis-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 历史交锋 -->
+    <view class="history-section">
+      <text class="history-title">⚔️ 历史交锋 (近10场)</text>
+      <view class="history-stats">
+        <view class="history-item">
+          <text class="history-value win">{{prediction.h2hHomeWins}}</text>
+          <text class="history-label">主队胜</text>
+        </view>
+        <view class="history-item">
+          <text class="history-value draw">{{prediction.h2hDraws}}</text>
+          <text class="history-label">平局</text>
+        </view>
+        <view class="history-item">
+          <text class="history-value loss">{{prediction.h2hAwayWins}}</text>
+          <text class="history-label">客队胜</text>
+        </view>
+      </view>
+      <view class="history-scores">
+        <text class="scores-title">近期比分</text>
+        <view class="score-list">
+          <text class="score-item" wx:for="{{prediction.recentH2H}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tips" wx:if="{{!prediction}}">
+    <text class="tips-title">💡 预测说明</text>
+    <text class="tips-text">• 基于两队近10年历史数据分析</text>
+    <text class="tips-text">• 考虑主客场表现差异</text>
+    <text class="tips-text">• 参考历史交锋记录</text>
+    <text class="tips-text">• 仅供参考，不构成投注建议</text>
+  </view>
+</view>

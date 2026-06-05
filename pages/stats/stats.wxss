@@ -1,0 +1,292 @@
+/* pages/stats/stats.wxss */
+.container {
+  padding: 0 0 40rpx 0;
+}
+
+.page-header {
+  padding: 30rpx 20rpx;
+  background-color: #fff;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.season-selector {
+  background-color: #fff;
+  padding: 0 0 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.season-scroll {
+  white-space: nowrap;
+}
+
+.season-tabs {
+  display: inline-flex;
+  padding: 0 20rpx;
+}
+
+.season-tab {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #666;
+  background-color: #f5f5f5;
+}
+
+.season-tab.active {
+  background-color: #390039;
+  color: #fff;
+}
+
+.stats-card {
+  background-color: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 16rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 积分榜 */
+.standings-table {
+  width: 100%;
+  font-size: 24rpx;
+}
+
+.standings-header {
+  display: flex;
+  background-color: #f5f5f5;
+  padding: 12rpx 0;
+  border-radius: 8rpx;
+  color: #666;
+}
+
+.standings-row {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.standings-row:last-child {
+  border-bottom: none;
+}
+
+.col {
+  flex: 1;
+  text-align: center;
+}
+
+.col.rank {
+  flex: 0.6;
+}
+
+.col.team {
+  flex: 2;
+  text-align: left;
+  padding-left: 8rpx;
+}
+
+.col.points {
+  font-weight: bold;
+  color: #390039;
+}
+
+.col.rank.top4 {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.col.rank.bottom3 {
+  color: #c62828;
+}
+
+/* 进球榜 */
+.goal-stats {
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.goal-item:last-child {
+  border-bottom: none;
+}
+
+.goal-info {
+  width: 200rpx;
+  display: flex;
+  align-items: center;
+}
+
+.goal-rank {
+  width: 40rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.goal-team {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.goal-bar-container {
+  flex: 1;
+  height: 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 10rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.goal-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #390039 0%, #6a006a 100%);
+  border-radius: 10rpx;
+}
+
+.goal-value {
+  width: 60rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: right;
+}
+
+/* 胜率排行 */
+.winrate-list {
+  max-height: 500rpx;
+  overflow-y: auto;
+}
+
+.winrate-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.winrate-item:last-child {
+  border-bottom: none;
+}
+
+.winrate-rank {
+  width: 40rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.winrate-team {
+  width: 150rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.winrate-bar-container {
+  flex: 1;
+  height: 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 10rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.winrate-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2e7d32 0%, #4caf50 100%);
+  border-radius: 10rpx;
+}
+
+.winrate-value {
+  width: 80rpx;
+  font-size: 24rpx;
+  color: #666;
+  text-align: right;
+}
+
+/* 主客场对比 */
+.homeaway-stats {
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.homeaway-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.homeaway-item:last-child {
+  border-bottom: none;
+}
+
+.homeaway-team {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.homeaway-bars {
+  padding-left: 20rpx;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.bar-label {
+  width: 40rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.bar-container {
+  flex: 1;
+  height: 16rpx;
+  background-color: #f0f0f0;
+  border-radius: 8rpx;
+  margin: 0 12rpx;
+  overflow: hidden;
+}
+
+.bar-row.home .bar {
+  background-color: #390039;
+}
+
+.bar-row.away .bar {
+  background-color: #6a006a;
+}
+
+.bar-container .bar {
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.bar-value {
+  width: 60rpx;
+  font-size: 22rpx;
+  color: #666;
+}

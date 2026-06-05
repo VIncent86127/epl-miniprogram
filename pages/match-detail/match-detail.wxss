@@ -1,0 +1,176 @@
+/* pages/match-detail/match-detail.wxss */
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.match-header {
+  background: linear-gradient(135deg, #390039 0%, #5c005c 100%);
+  padding: 40rpx 32rpx;
+  text-align: center;
+}
+
+.season-info {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12rpx;
+}
+
+.match-time {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.teams-section {
+  background: #fff;
+  padding: 48rpx 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.team {
+  flex: 1;
+  text-align: center;
+}
+
+.team.away {
+  text-align: center;
+}
+
+.team-logo {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.team-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.team-rank {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.vs {
+  font-size: 32rpx;
+  color: #ccc;
+  font-weight: bold;
+  margin: 0 24rpx;
+}
+
+.odds-section {
+  padding: 0 16rpx;
+}
+
+.odds-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.odds-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.odds-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.odds-item {
+  text-align: center;
+  flex: 1;
+}
+
+.odds-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.odds-value {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #390039;
+}
+
+.odds-value.handicap {
+  color: #ff6b00;
+}
+
+.predict-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.predict-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #390039 0%, #5c005c 100%);
+  color: #fff;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.predict-btn::after {
+  border: none;
+}
+
+.btn-icon {
+  margin-right: 16rpx;
+}
+
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.loading-content {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 48rpx 64rpx;
+  text-align: center;
+}
+
+.loading-icon {
+  display: block;
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

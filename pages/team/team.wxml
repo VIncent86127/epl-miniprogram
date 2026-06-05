@@ -1,0 +1,151 @@
+<!--pages/team/team.wxml-->
+<view class="container">
+  <!-- 球队选择 -->
+  <view class="team-selector">
+    <picker mode="selector" range="{{teams}}" range-key="name_cn" value="{{teamIndex}}" bindchange="onTeamChange">
+      <view class="selector-box">
+        <text class="selector-label">选择球队</text>
+        <text class="selector-value">{{teams[teamIndex].name_cn || '请选择'}}</text>
+        <text class="selector-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 球队信息卡片 -->
+  <view class="team-card" wx:if="{{selectedTeam}}">
+    <view class="team-header">
+      <view class="team-badge">⚽</view>
+      <view class="team-info">
+        <text class="team-name">{{selectedTeam.name_cn}}</text>
+        <text class="team-name-en">{{selectedTeam.name}}</text>
+      </view>
+    </view>
+
+    <!-- 战绩概览 -->
+    <view class="stats-section">
+      <view class="stats-title">📊 战绩概览 (近10年)</view>
+      <view class="stats-grid">
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.matches}}</text>
+          <text class="stats-label">总场次</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value win">{{teamStats.wins}}</text>
+          <text class="stats-label">胜</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value draw">{{teamStats.draws}}</text>
+          <text class="stats-label">平</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value loss">{{teamStats.losses}}</text>
+          <text class="stats-label">负</text>
+        </view>
+      </view>
+      <view class="win-rate-bar">
+        <view class="win-bar" style="width: {{teamStats.winRate}}%;"></view>
+        <text class="win-rate-text">胜率: {{teamStats.winRate}}%</text>
+      </view>
+    </view>
+
+    <!-- 进攻数据 -->
+    <view class="stats-section">
+      <view class="stats-title">⚽ 进攻数据</view>
+      <view class="stats-grid">
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.goalsFor}}</text>
+          <text class="stats-label">总进球</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.avgGoalsPerGame}}</text>
+          <text class="stats-label">场均进球</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.shotsPerGame}}</text>
+          <text class="stats-label">场均射门</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.shotsOnTargetPerGame}}</text>
+          <text class="stats-label">场均射正</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 防守数据 -->
+    <view class="stats-section">
+      <view class="stats-title">🛡️ 防守数据</view>
+      <view class="stats-grid">
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.goalsAgainst}}</text>
+          <text class="stats-label">总失球</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.avgConceded}}</text>
+          <text class="stats-label">场均失球</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.cleanSheets}}</text>
+          <text class="stats-label">零封场次</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-value">{{teamStats.cleanSheetRate}}%</text>
+          <text class="stats-label">零封率</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 主客场对比 -->
+    <view class="stats-section">
+      <view class="stats-title">🏟️ 主客场对比</view>
+      <view class="home-away-comparison">
+        <view class="comparison-item home">
+          <view class="comparison-header">
+            <text class="comparison-label">主场</text>
+          </view>
+          <view class="comparison-stats">
+            <text>{{teamStats.homeWins}}胜 {{teamStats.homeDraws}}平 {{teamStats.homeLosses}}负</text>
+          </view>
+          <view class="comparison-bar">
+            <view class="bar win" style="width: {{teamStats.homeWinRate}}%;"></view>
+          </view>
+          <text class="comparison-rate">胜率 {{teamStats.homeWinRate}}%</text>
+        </view>
+        <view class="comparison-item away">
+          <view class="comparison-header">
+            <text class="comparison-label">客场</text>
+          </view>
+          <view class="comparison-stats">
+            <text>{{teamStats.awayWins}}胜 {{teamStats.awayDraws}}平 {{teamStats.awayLosses}}负</text>
+          </view>
+          <view class="comparison-bar">
+            <view class="bar win" style="width: {{teamStats.awayWinRate}}%;"></view>
+          </view>
+          <text class="comparison-rate">胜率 {{teamStats.awayWinRate}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近比赛 -->
+    <view class="stats-section">
+      <view class="stats-title">📅 近期比赛</view>
+      <view class="recent-matches">
+        <view class="recent-match" wx:for="{{recentMatches}}" wx:key="id">
+          <view class="match-info">
+            <text class="match-opponent">{{item.opponent}}</text>
+            <text class="match-venue {{item.isHome ? 'home' : 'away'}}">{{item.isHome ? '主' : '客'}}</text>
+          </view>
+          <view class="match-result">
+            <text class="score {{item.result}}">{{item.goalsFor}}-{{item.goalsAgainst}}</text>
+            <text class="result-tag {{item.result}}">{{item.result === 'W' ? '胜' : item.result === 'D' ? '平' : '负'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未选择提示 -->
+  <view class="empty-state" wx:if="{{!selectedTeam}}">
+    <text class="empty-icon">⚽</text>
+    <text class="empty-text">请选择一个球队查看详细数据</text>
+  </view>
+</view>

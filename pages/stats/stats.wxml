@@ -1,0 +1,119 @@
+<!--pages/stats/stats.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="header-title">📈 数据统计</text>
+  </view>
+
+  <!-- 赛季选择 -->
+  <view class="season-selector">
+    <scroll-view scroll-x class="season-scroll">
+      <view class="season-tabs">
+        <view 
+          class="season-tab {{currentSeason === item ? 'active' : ''}}" 
+          wx:for="{{seasons}}" 
+          wx:key="*this"
+          bindtap="selectSeason"
+          data-season="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 积分榜 -->
+  <view class="stats-card">
+    <view class="card-header">
+      <text class="card-title">🏆 积分榜</text>
+    </view>
+    <view class="standings-table">
+      <view class="standings-header">
+        <text class="col rank">#</text>
+        <text class="col team">球队</text>
+        <text class="col">场</text>
+        <text class="col">胜</text>
+        <text class="col">平</text>
+        <text class="col">负</text>
+        <text class="col">进</text>
+        <text class="col">失</text>
+        <text class="col points">积分</text>
+      </view>
+      <view class="standings-row" wx:for="{{standings}}" wx:key="team" wx:for-index="idx">
+        <text class="col rank {{idx < 4 ? 'top4' : idx >= standings.length - 3 ? 'bottom3' : ''}}">{{idx + 1}}</text>
+        <text class="col team">{{item.team_cn}}</text>
+        <text class="col">{{item.played}}</text>
+        <text class="col">{{item.wins}}</text>
+        <text class="col">{{item.draws}}</text>
+        <text class="col">{{item.losses}}</text>
+        <text class="col">{{item.goalsFor}}</text>
+        <text class="col">{{item.goalsAgainst}}</text>
+        <text class="col points">{{item.points}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 射手榜 -->
+  <view class="stats-card">
+    <view class="card-header">
+      <text class="card-title">⚽ 进球榜 (球队)</text>
+    </view>
+    <view class="goal-stats">
+      <view class="goal-item" wx:for="{{goalStats}}" wx:key="team">
+        <view class="goal-info">
+          <text class="goal-rank">{{index + 1}}</text>
+          <text class="goal-team">{{item.team_cn}}</text>
+        </view>
+        <view class="goal-bar-container">
+          <view class="goal-bar" style="width: {{item.percentage}}%;"></view>
+        </view>
+        <text class="goal-value">{{item.goals}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 胜率排行 -->
+  <view class="stats-card">
+    <view class="card-header">
+      <text class="card-title">📊 胜率排行</text>
+    </view>
+    <view class="winrate-list">
+      <view class="winrate-item" wx:for="{{winrateStats}}" wx:key="team">
+        <text class="winrate-rank">{{index + 1}}</text>
+        <text class="winrate-team">{{item.team_cn}}</text>
+        <view class="winrate-bar-container">
+          <view class="winrate-bar" style="width: {{item.winRate}}%;"></view>
+        </view>
+        <text class="winrate-value">{{item.winRate}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主客场对比 -->
+  <view class="stats-card">
+    <view class="card-header">
+      <text class="card-title">🏟️ 主客场胜率对比</text>
+    </view>
+    <view class="homeaway-stats">
+      <view class="homeaway-item" wx:for="{{homeawayStats}}" wx:key="team">
+        <text class="homeaway-team">{{item.team_cn}}</text>
+        <view class="homeaway-bars">
+          <view class="bar-row home">
+            <text class="bar-label">主</text>
+            <view class="bar-container">
+              <view class="bar" style="width: {{item.homeWinRate}}%;"></view>
+            </view>
+            <text class="bar-value">{{item.homeWinRate}}%</text>
+          </view>
+          <view class="bar-row away">
+            <text class="bar-label">客</text>
+            <view class="bar-container">
+              <view class="bar" style="width: {{item.awayWinRate}}%;"></view>
+            </view>
+            <text class="bar-value">{{item.awayWinRate}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

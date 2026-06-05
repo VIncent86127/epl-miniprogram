@@ -1,0 +1,149 @@
+<!--pages/history-detail/history-detail.wxml-->
+<view class="container">
+  <!-- 比赛基本信息 -->
+  <view class="match-header">
+    <view class="season-tag">{{match.season}}</view>
+    <view class="match-date">{{match.date}}</view>
+  </view>
+
+  <!-- 对阵 -->
+  <view class="teams-section">
+    <view class="team">
+      <text class="team-name">{{match.homeTeam}}</text>
+      <text class="team-rank" wx:if="{{match.homeRank}}">排名 {{match.homeRank}}</text>
+    </view>
+    <view class="score-box">
+      <text class="score">{{match.homeGoals}}</text>
+      <text class="divider">-</text>
+      <text class="score">{{match.awayGoals}}</text>
+    </view>
+    <view class="team">
+      <text class="team-name">{{match.awayTeam}}</text>
+      <text class="team-rank" wx:if="{{match.awayRank}}">排名 {{match.awayRank}}</text>
+    </view>
+  </view>
+
+  <!-- 比赛结果标签 -->
+  <view class="result-tag {{resultClass}}">
+    <text>{{resultText}}</text>
+  </view>
+
+  <!-- 当时赔率 -->
+  <view class="card">
+    <view class="card-title">📊 当时赔率</view>
+    
+    <!-- 欧赔 -->
+    <view class="odds-row">
+      <view class="odds-item">
+        <text class="odds-label">主胜</text>
+        <text class="odds-value">{{match.homeOdds}}</text>
+      </view>
+      <view class="odds-item">
+        <text class="odds-label">平局</text>
+        <text class="odds-value">{{match.drawOdds}}</text>
+      </view>
+      <view class="odds-item">
+        <text class="odds-label">客胜</text>
+        <text class="odds-value">{{match.awayOdds}}</text>
+      </view>
+    </view>
+
+    <!-- 亚盘和大小球 -->
+    <view class="odds-row" wx:if="{{match.handicap}}">
+      <view class="odds-item">
+        <text class="odds-label">让球</text>
+        <text class="odds-value highlight">{{match.handicap}}</text>
+      </view>
+      <view class="odds-item">
+        <text class="odds-label">上盘</text>
+        <text class="odds-value">{{match.handicapHomeOdds}}</text>
+      </view>
+      <view class="odds-item">
+        <text class="odds-label">下盘</text>
+        <text class="odds-value">{{match.handicapAwayOdds}}</text>
+      </view>
+    </view>
+
+    <view class="odds-row" wx:if="{{match.overUnderLine}}">
+      <view class="odds-item">
+        <text class="odds-label">大小球</text>
+        <text class="odds-value highlight">{{match.overUnderLine}}</text>
+      </view>
+      <view class="odds-item">
+        <text class="odds-label">大球</text>
+        <text class="odds-value">{{match.overOdds}}</text>
+      </view>
+      <view class="odds-item">
+        <text class="odds-label">小球</text>
+        <text class="odds-value">{{match.underOdds}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 球队状态 -->
+  <view class="card">
+    <view class="card-title">📈 当时状态</view>
+    
+    <!-- 近期战绩 -->
+    <view class="status-section">
+      <view class="status-item">
+        <text class="status-label">{{match.homeTeam}} 近5场</text>
+        <view class="recent-form">
+          <text class="form-item {{item === 'W' ? 'win' : (item === 'L' ? 'lose' : 'draw')}}" 
+                wx:for="{{homeRecentArray}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+      <view class="status-item">
+        <text class="status-label">{{match.awayTeam}} 近5场</text>
+        <view class="recent-form">
+          <text class="form-item {{item === 'W' ? 'win' : (item === 'L' ? 'lose' : 'draw')}}" 
+                wx:for="{{awayRecentArray}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 交锋记录 -->
+    <view class="status-section" wx:if="{{match.h2hRecent}}">
+      <view class="status-item">
+        <text class="status-label">近5次交锋</text>
+        <view class="recent-form">
+          <text class="form-item {{item === 'W' ? 'win' : (item === 'L' ? 'lose' : 'draw')}}" 
+                wx:for="{{h2hArray}}" wx:key="index">{{item}}</text>
+        </view>
+        <text class="h2h-note">(主队视角)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 比赛技术统计 -->
+  <view class="card" wx:if="{{match.homeShots}}">
+    <view class="card-title">⚽ 技术统计</view>
+    <view class="stats-section">
+      <view class="stat-row">
+        <text class="stat-value">{{match.homeShots}}</text>
+        <text class="stat-label">射门</text>
+        <text class="stat-value">{{match.awayShots}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-value">{{match.homeShotsOnTarget}}</text>
+        <text class="stat-label">射正</text>
+        <text class="stat-value">{{match.awayShotsOnTarget}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-value">{{match.homeCorners}}</text>
+        <text class="stat-label">角球</text>
+        <text class="stat-value">{{match.awayCorners}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-value">{{match.homeFouls}}</text>
+        <text class="stat-label">犯规</text>
+        <text class="stat-value">{{match.awayFouls}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat-value">{{match.homeYellow}}</text>
+        <text class="stat-label">黄牌</text>
+        <text class="stat-value">{{match.awayYellow}}</text>
+      </view>
+    </view>
+  </view>
+</view>
