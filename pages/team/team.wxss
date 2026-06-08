@@ -1,26 +1,31 @@
-/* pages/team/team.wxss */
+/* pages/team/team.wxss - 黑金古典风格 */
+
 .container {
   padding: 20rpx;
-  padding-bottom: 40rpx;
+  padding-bottom: 60rpx;
+  background-color: var(--bg-primary);
 }
 
+/* 球队选择器 */
 .team-selector {
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .selector-box {
-  background-color: #fff;
-  border-radius: 12rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
   padding: 24rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.5);
 }
 
 .selector-label {
   font-size: 28rpx;
-  color: #666;
+  color: var(--text-secondary);
+  letter-spacing: 2rpx;
 }
 
 .selector-value {
@@ -28,20 +33,22 @@
   text-align: right;
   font-size: 32rpx;
   font-weight: bold;
-  color: #390039;
+  color: var(--gold-primary);
   margin: 0 16rpx;
 }
 
 .selector-arrow {
   font-size: 24rpx;
-  color: #999;
+  color: var(--gold-dark);
 }
 
+/* 球队卡片 */
 .team-card {
-  background-color: #fff;
-  border-radius: 16rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 8rpx;
   padding: 30rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.5);
 }
 
 .team-header {
@@ -49,13 +56,14 @@
   align-items: center;
   margin-bottom: 30rpx;
   padding-bottom: 30rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--border-gold);
 }
 
 .team-badge {
   width: 100rpx;
   height: 100rpx;
-  background-color: #f5f5f5;
+  background-color: var(--bg-secondary);
+  border: 2rpx solid var(--gold-dark);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -72,19 +80,21 @@
 .team-name {
   font-size: 40rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--gold-primary);
+  letter-spacing: 4rpx;
 }
 
 .team-name-en {
   font-size: 24rpx;
-  color: #999;
+  color: var(--text-secondary);
   margin-top: 8rpx;
 }
 
+/* 数据区块 */
 .stats-section {
   margin-bottom: 30rpx;
   padding-bottom: 30rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--border-gold);
 }
 
 .stats-section:last-child {
@@ -96,8 +106,11 @@
 .stats-title {
   font-size: 30rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--gold-primary);
   margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 3rpx solid var(--gold-primary);
+  letter-spacing: 2rpx;
 }
 
 .stats-grid {
@@ -108,47 +121,49 @@
 .stats-item {
   width: 50%;
   text-align: center;
-  padding: 16rpx 0;
+  padding: 20rpx 0;
 }
 
 .stats-value {
   font-size: 44rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   display: block;
 }
 
 .stats-value.win {
-  color: #2e7d32;
+  color: var(--gold-primary);
 }
 
 .stats-value.draw {
-  color: #ef6c00;
+  color: var(--text-secondary);
 }
 
 .stats-value.loss {
-  color: #c62828;
+  color: var(--text-muted);
 }
 
 .stats-label {
   font-size: 24rpx;
-  color: #999;
+  color: var(--text-muted);
   margin-top: 8rpx;
   display: block;
 }
 
+/* 胜率条 */
 .win-rate-bar {
-  background-color: #f0f0f0;
-  border-radius: 8rpx;
-  height: 20rpx;
+  background-color: var(--bg-secondary);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
+  height: 24rpx;
   position: relative;
   margin-top: 20rpx;
 }
 
 .win-bar {
-  background: linear-gradient(90deg, #390039 0%, #6a006a 100%);
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-primary) 100%);
   height: 100%;
-  border-radius: 8rpx;
+  border-radius: 4rpx;
 }
 
 .win-rate-text {
@@ -157,10 +172,11 @@
   top: 50%;
   transform: translate(-50%, -50%);
   font-size: 22rpx;
-  color: #fff;
-  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
+  color: var(--gold-light);
+  font-weight: bold;
 }
 
+/* 主客场对比 */
 .home-away-comparison {
   display: flex;
   gap: 20rpx;
@@ -168,55 +184,55 @@
 
 .comparison-item {
   flex: 1;
-  background-color: #f9f9f9;
-  border-radius: 12rpx;
+  background-color: var(--bg-secondary);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
   padding: 20rpx;
 }
 
 .comparison-header {
-  margin-bottom: 12rpx;
+  margin-bottom: 16rpx;
 }
 
 .comparison-label {
   font-size: 28rpx;
   font-weight: bold;
-}
-
-.comparison-item.home .comparison-label {
-  color: #390039;
+  color: var(--gold-primary);
 }
 
 .comparison-item.away .comparison-label {
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .comparison-stats {
   font-size: 24rpx;
-  color: #666;
-  margin-bottom: 12rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
 }
 
 .comparison-bar {
-  background-color: #e0e0e0;
-  border-radius: 4rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 2rpx;
   height: 12rpx;
   margin-bottom: 8rpx;
 }
 
 .comparison-bar .bar {
   height: 100%;
-  border-radius: 4rpx;
+  border-radius: 2rpx;
 }
 
 .comparison-bar .bar.win {
-  background-color: #390039;
+  background: var(--gold-primary);
 }
 
 .comparison-rate {
   font-size: 24rpx;
-  color: #666;
+  color: var(--gold-primary);
 }
 
+/* 最近比赛 */
 .recent-matches {
   max-height: 400rpx;
   overflow-y: auto;
@@ -227,7 +243,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 16rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--border-gold);
 }
 
 .recent-match:last-child {
@@ -242,23 +258,26 @@
 
 .match-opponent {
   font-size: 28rpx;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .match-venue {
   font-size: 20rpx;
   padding: 4rpx 12rpx;
-  border-radius: 4rpx;
+  border-radius: 2rpx;
+  border: 1rpx solid;
 }
 
 .match-venue.home {
-  background-color: #e8f5e9;
-  color: #2e7d32;
+  background-color: rgba(201, 162, 39, 0.1);
+  border-color: var(--gold-dark);
+  color: var(--gold-primary);
 }
 
 .match-venue.away {
-  background-color: #e3f2fd;
-  color: #1565c0;
+  background-color: rgba(100, 100, 100, 0.1);
+  border-color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .match-result {
@@ -270,53 +289,60 @@
 .match-result .score {
   font-size: 32rpx;
   font-weight: bold;
+  color: var(--text-primary);
 }
 
 .match-result .score.W {
-  color: #2e7d32;
+  color: var(--gold-primary);
 }
 
 .match-result .score.D {
-  color: #ef6c00;
+  color: var(--text-secondary);
 }
 
 .match-result .score.L {
-  color: #c62828;
+  color: var(--text-muted);
 }
 
 .result-tag {
   font-size: 22rpx;
   padding: 4rpx 12rpx;
-  border-radius: 4rpx;
+  border-radius: 2rpx;
+  border: 1rpx solid;
 }
 
 .result-tag.W {
-  background-color: #e8f5e9;
-  color: #2e7d32;
+  background-color: rgba(201, 162, 39, 0.1);
+  border-color: var(--gold-dark);
+  color: var(--gold-primary);
 }
 
 .result-tag.D {
-  background-color: #fff3e0;
-  color: #ef6c00;
+  background-color: rgba(100, 100, 100, 0.1);
+  border-color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .result-tag.L {
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: rgba(80, 80, 80, 0.1);
+  border-color: #3a3a3a;
+  color: var(--text-muted);
 }
 
+/* 空状态 */
 .empty-state {
   text-align: center;
-  padding: 100rpx 40rpx;
+  padding: 80rpx 40rpx;
 }
 
 .empty-icon {
   font-size: 80rpx;
+  color: var(--gold-dark);
   display: block;
   margin-bottom: 20rpx;
 }
 
 .empty-text {
   font-size: 28rpx;
-  color: #999;
+  color: var(--text-muted);
 }

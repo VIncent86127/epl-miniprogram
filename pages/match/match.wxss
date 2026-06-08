@@ -1,76 +1,100 @@
-/* pages/match/match.wxss */
+/* pages/match/match.wxss - 黑金古典风格 */
+
 .container {
   padding: 20rpx;
-  padding-bottom: 40rpx;
+  padding-bottom: 60rpx;
+  background-color: var(--bg-primary);
 }
 
+/* 筛选区域 */
 .filter-section {
   display: flex;
-  gap: 20rpx;
+  gap: 16rpx;
   margin-bottom: 20rpx;
 }
 
 .picker-item {
   flex: 1;
-  background-color: #fff;
-  border-radius: 12rpx;
-  padding: 20rpx 24rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
+  padding: 20rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
 }
 
 .picker-label {
-  font-size: 24rpx;
-  color: #999;
+  font-size: 22rpx;
+  color: var(--text-muted);
 }
 
 .picker-value {
   flex: 1;
   text-align: right;
-  font-size: 28rpx;
-  color: #333;
-  margin: 0 10rpx;
+  font-size: 26rpx;
+  color: var(--gold-primary);
+  margin: 0 8rpx;
 }
 
 .picker-arrow {
-  font-size: 20rpx;
-  color: #999;
+  font-size: 18rpx;
+  color: var(--gold-dark);
 }
 
+/* 搜索框 */
 .search-box {
   display: flex;
-  background-color: #fff;
-  border-radius: 12rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
   padding: 16rpx 20rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
 }
 
 .search-box input {
   flex: 1;
   font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
 }
 
 .search-btn {
-  background-color: #390039;
-  color: #fff;
-  padding: 10rpx 30rpx;
-  border-radius: 8rpx;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+  color: var(--gold-primary);
+  border: 1rpx solid var(--gold-dark);
+  padding: 12rpx 28rpx;
+  border-radius: 2rpx;
   font-size: 26rpx;
 }
 
+/* 比赛列表 */
 .match-list {
   margin-top: 10rpx;
 }
 
 .match-card {
-  background-color: #fff;
-  border-radius: 16rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 8rpx;
   padding: 24rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.match-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 50%, transparent 100%);
 }
 
 .match-header {
@@ -78,7 +102,7 @@
   justify-content: space-between;
   margin-bottom: 20rpx;
   font-size: 24rpx;
-  color: #999;
+  color: var(--text-secondary);
 }
 
 .match-body {
@@ -102,20 +126,20 @@
 }
 
 .team-name {
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   display: block;
   margin-bottom: 8rpx;
 }
 
 .team.winner .team-name {
-  color: #390039;
+  color: var(--gold-primary);
 }
 
 .team-record {
   font-size: 22rpx;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .score-section {
@@ -133,43 +157,47 @@
 .score-num {
   font-size: 48rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .score-divider {
   font-size: 40rpx;
-  color: #999;
+  color: var(--gold-dark);
   margin: 0 10rpx;
 }
 
 .home-win .score-num:first-child {
-  color: #390039;
+  color: var(--gold-primary);
 }
 
 .away-win .score-num:last-child {
-  color: #390039;
+  color: var(--gold-primary);
 }
 
 .result-tag {
   display: inline-block;
   padding: 4rpx 16rpx;
-  border-radius: 4rpx;
+  border-radius: 2rpx;
   font-size: 22rpx;
+  border: 1rpx solid;
 }
 
 .tag-win {
-  background-color: #e8f5e9;
-  color: #2e7d32;
+  background-color: rgba(201, 162, 39, 0.1);
+  border-color: var(--gold-dark);
+  color: var(--gold-primary);
 }
 
 .tag-draw {
-  background-color: #fff3e0;
-  color: #ef6c00;
+  background-color: rgba(100, 100, 100, 0.1);
+  border-color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .tag-loss {
-  background-color: #ffebee;
-  color: #c62828;
+  background-color: rgba(80, 80, 80, 0.1);
+  border-color: #3a3a3a;
+  color: var(--text-muted);
 }
 
 .match-footer {
@@ -177,32 +205,34 @@
   justify-content: space-around;
   margin-top: 20rpx;
   padding-top: 20rpx;
-  border-top: 1rpx solid #f0f0f0;
+  border-top: 1rpx solid var(--border-gold);
 }
 
 .match-stats {
   font-size: 22rpx;
-  color: #666;
+  color: var(--text-secondary);
 }
 
+/* 加载更多 */
 .load-more {
   text-align: center;
   padding: 30rpx;
-  color: #390039;
+  color: var(--gold-primary);
   font-size: 28rpx;
+  letter-spacing: 2rpx;
 }
 
 .loading {
   text-align: center;
   padding: 60rpx;
-  color: #999;
+  color: var(--text-secondary);
 }
 
 .loading-spinner {
   width: 40rpx;
   height: 40rpx;
-  border: 4rpx solid #f0f0f0;
-  border-top-color: #390039;
+  border: 3rpx solid var(--border-gold);
+  border-top-color: var(--gold-primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 20rpx;
@@ -214,8 +244,9 @@
   }
 }
 
+/* 空状态 */
 .empty-state {
   text-align: center;
   padding: 100rpx 40rpx;
-  color: #999;
+  color: var(--text-muted);
 }

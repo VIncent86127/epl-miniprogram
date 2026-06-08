@@ -1,50 +1,61 @@
-/* pages/predict/predict.wxss */
+/* pages/predict/predict.wxss - 黑金古典风格 */
+
 .container {
   padding: 20rpx;
-  padding-bottom: 40rpx;
+  padding-bottom: 60rpx;
+  background-color: var(--bg-primary);
 }
 
+/* 页面标题 */
 .page-header {
   text-align: center;
-  padding: 30rpx 0;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid var(--border-gold);
+  margin-bottom: 30rpx;
 }
 
 .header-title {
-  font-size: 40rpx;
+  font-size: 44rpx;
   font-weight: bold;
-  color: #390039;
+  color: var(--gold-primary);
+  letter-spacing: 6rpx;
   display: block;
 }
 
 .header-desc {
   font-size: 24rpx;
-  color: #999;
-  margin-top: 8rpx;
+  color: var(--text-secondary);
+  margin-top: 12rpx;
   display: block;
+  letter-spacing: 2rpx;
 }
 
+/* 预测表单 */
 .predict-form {
-  background-color: #fff;
-  border-radius: 16rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 8rpx;
   padding: 30rpx;
-  margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.5);
 }
 
 .form-item {
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .form-label {
   font-size: 26rpx;
-  color: #666;
+  color: var(--text-secondary);
   display: block;
   margin-bottom: 12rpx;
+  letter-spacing: 2rpx;
 }
 
 .picker-box {
-  background-color: #f5f5f5;
-  border-radius: 12rpx;
+  background-color: var(--bg-secondary);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
   padding: 24rpx;
   display: flex;
   justify-content: space-between;
@@ -53,59 +64,97 @@
 
 .picker-value {
   font-size: 32rpx;
-  color: #333;
+  color: var(--gold-primary);
   font-weight: 500;
 }
 
 .picker-arrow {
   font-size: 24rpx;
-  color: #999;
+  color: var(--gold-dark);
 }
 
+/* VS分隔 */
 .vs-text {
   text-align: center;
-  font-size: 36rpx;
+  font-size: 40rpx;
   font-weight: bold;
-  color: #390039;
-  margin: 20rpx 0;
+  color: var(--gold-primary);
+  margin: 30rpx 0;
+  letter-spacing: 8rpx;
+  position: relative;
 }
 
+.vs-text::before,
+.vs-text::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 100%);
+}
+
+.vs-text::before {
+  left: 0;
+}
+
+.vs-text::after {
+  right: 0;
+  background: linear-gradient(90deg, var(--gold-dark) 0%, transparent 100%);
+}
+
+/* 预测按钮 */
 .predict-btn {
-  background: linear-gradient(135deg, #390039 0%, #6a006a 100%);
-  color: #fff;
-  border-radius: 12rpx;
-  padding: 28rpx;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+  color: var(--gold-primary);
+  border: 2rpx solid var(--gold-primary);
+  border-radius: 4rpx;
+  padding: 32rpx;
   font-size: 32rpx;
   font-weight: bold;
-  margin-top: 20rpx;
+  letter-spacing: 6rpx;
+  margin-top: 30rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.4);
+}
+
+.predict-btn:active {
+  background: var(--gold-primary);
+  color: var(--bg-primary);
 }
 
 .predict-btn[disabled] {
-  background: #ccc;
+  border-color: var(--text-muted);
+  color: var(--text-muted);
 }
 
+/* 预测结果 */
 .predict-result {
-  background-color: #fff;
-  border-radius: 16rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 8rpx;
   padding: 30rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.5);
 }
 
 .result-header {
   text-align: center;
-  padding-bottom: 20rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid var(--border-gold);
+  margin-bottom: 24rpx;
 }
 
 .result-title {
-  font-size: 32rpx;
+  font-size: 34rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--gold-primary);
+  letter-spacing: 4rpx;
 }
 
+/* 概率展示 */
 .probability-section {
-  padding: 30rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-gold);
 }
 
 .probability-item {
@@ -116,54 +165,58 @@
 
 .probability-label {
   width: 80rpx;
-  font-size: 28rpx;
-  color: #666;
+  font-size: 26rpx;
+  color: var(--text-secondary);
 }
 
 .probability-bar-container {
   flex: 1;
   height: 24rpx;
-  background-color: #f0f0f0;
-  border-radius: 12rpx;
+  background-color: var(--bg-secondary);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 2rpx;
   margin: 0 16rpx;
   overflow: hidden;
 }
 
 .probability-bar {
   height: 100%;
-  border-radius: 12rpx;
+  border-radius: 2rpx;
 }
 
 .probability-bar.home {
-  background: linear-gradient(90deg, #2e7d32 0%, #4caf50 100%);
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-primary) 100%);
 }
 
 .probability-bar.draw {
-  background: linear-gradient(90deg, #ef6c00 0%, #ff9800 100%);
+  background: linear-gradient(90deg, #4a4a4a 0%, #6a6a6a 100%);
 }
 
 .probability-bar.away {
-  background: linear-gradient(90deg, #c62828 0%, #f44336 100%);
+  background: linear-gradient(90deg, #3d3520 0%, #5a4d2a 100%);
 }
 
 .probability-value {
-  width: 80rpx;
+  width: 90rpx;
   font-size: 28rpx;
   font-weight: bold;
+  color: var(--gold-primary);
   text-align: right;
 }
 
+/* 比分预测 */
 .score-prediction {
   text-align: center;
   padding: 30rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--border-gold);
 }
 
 .prediction-label {
   font-size: 26rpx;
-  color: #666;
+  color: var(--text-secondary);
   display: block;
-  margin-bottom: 16rpx;
+  margin-bottom: 20rpx;
+  letter-spacing: 2rpx;
 }
 
 .predicted-score {
@@ -174,29 +227,32 @@
 
 .score-team {
   font-size: 28rpx;
-  color: #333;
-  width: 150rpx;
+  color: var(--text-primary);
+  width: 160rpx;
   text-align: center;
 }
 
 .score-numbers {
   font-size: 56rpx;
   font-weight: bold;
-  color: #390039;
+  color: var(--gold-primary);
   padding: 0 30rpx;
+  letter-spacing: 4rpx;
 }
 
+/* 分析部分 */
 .analysis-section {
-  padding: 30rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-gold);
 }
 
 .analysis-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--gold-primary);
   display: block;
   margin-bottom: 16rpx;
+  letter-spacing: 2rpx;
 }
 
 .analysis-item {
@@ -206,33 +262,35 @@
 }
 
 .analysis-bullet {
-  color: #390039;
+  color: var(--gold-primary);
   margin-right: 12rpx;
   font-size: 28rpx;
 }
 
 .analysis-text {
   font-size: 26rpx;
-  color: #666;
+  color: var(--text-secondary);
   flex: 1;
 }
 
+/* 历史交锋 */
 .history-section {
-  padding: 30rpx 0;
+  padding: 24rpx 0;
 }
 
 .history-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--gold-primary);
   display: block;
   margin-bottom: 20rpx;
+  letter-spacing: 2rpx;
 }
 
 .history-stats {
   display: flex;
   justify-content: space-around;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .history-item {
@@ -246,31 +304,33 @@
 }
 
 .history-value.win {
-  color: #2e7d32;
+  color: var(--gold-primary);
 }
 
 .history-value.draw {
-  color: #ef6c00;
+  color: var(--text-secondary);
 }
 
 .history-value.loss {
-  color: #c62828;
+  color: var(--text-muted);
 }
 
 .history-label {
   font-size: 24rpx;
-  color: #999;
+  color: var(--text-muted);
+  margin-top: 8rpx;
 }
 
 .history-scores {
-  background-color: #f9f9f9;
-  border-radius: 12rpx;
+  background-color: var(--bg-secondary);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
   padding: 20rpx;
 }
 
 .scores-title {
   font-size: 24rpx;
-  color: #666;
+  color: var(--text-secondary);
   display: block;
   margin-bottom: 12rpx;
 }
@@ -282,31 +342,34 @@
 }
 
 .score-item {
-  background-color: #fff;
-  padding: 8rpx 16rpx;
-  border-radius: 8rpx;
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  padding: 10rpx 20rpx;
+  border-radius: 2rpx;
   font-size: 24rpx;
-  color: #333;
+  color: var(--gold-primary);
 }
 
+/* 提示 */
 .tips {
-  background-color: #fff9e6;
-  border-radius: 16rpx;
-  padding: 30rpx;
+  background-color: rgba(201, 162, 39, 0.08);
+  border: 1rpx solid var(--gold-dark);
+  border-radius: 4rpx;
+  padding: 24rpx;
   margin-top: 20rpx;
 }
 
 .tips-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #f9a825;
+  color: var(--gold-primary);
   display: block;
-  margin-bottom: 16rpx;
+  margin-bottom: 12rpx;
 }
 
 .tips-text {
   font-size: 24rpx;
-  color: #666;
+  color: var(--text-secondary);
   display: block;
   margin-bottom: 8rpx;
 }

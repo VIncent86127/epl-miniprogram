@@ -1,11 +1,12 @@
-/* pages/login/login.wxss */
+/* pages/login/login.wxss - 黑金古典风格 */
+
 .login-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #390039 0%, #5c005c 100%);
+  background: linear-gradient(180deg, #1a1510 0%, var(--bg-primary) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 80rpx 40rpx;
+  padding: 100rpx 40rpx;
 }
 
 .logo-section {
@@ -15,43 +16,53 @@
 
 .logo {
   font-size: 120rpx;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
 }
 
 .app-name {
-  font-size: 48rpx;
+  font-size: 52rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--gold-primary);
   margin-bottom: 16rpx;
+  letter-spacing: 8rpx;
 }
 
 .app-desc {
-  font-size: 28rpx;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  letter-spacing: 2rpx;
 }
 
 .login-form {
   width: 100%;
-  background: #fff;
-  border-radius: 24rpx;
+  background: var(--bg-card);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 8rpx;
   padding: 48rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.5);
 }
 
 .btn-wechat {
   width: 100%;
   height: 88rpx;
-  background: #07c160;
-  color: #fff;
-  border-radius: 12rpx;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  color: var(--gold-primary);
+  border: 2rpx solid var(--gold-primary);
+  border-radius: 4rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
-  border: none;
+  letter-spacing: 4rpx;
 }
 
 .btn-wechat .btn-icon {
   margin-right: 16rpx;
+}
+
+.btn-wechat:active {
+  background: var(--gold-primary);
+  color: var(--bg-primary);
 }
 
 .divider {
@@ -63,12 +74,12 @@
 .line {
   flex: 1;
   height: 1rpx;
-  background: #eee;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 50%, transparent 100%);
 }
 
 .divider-text {
   padding: 0 24rpx;
-  color: #999;
+  color: var(--text-muted);
   font-size: 26rpx;
 }
 
@@ -79,32 +90,44 @@
 .input {
   width: 100%;
   height: 88rpx;
-  background: #f5f5f5;
-  border-radius: 12rpx;
+  background: var(--bg-secondary);
+  border: 1rpx solid var(--border-gold);
+  border-radius: 4rpx;
   padding: 0 24rpx;
   font-size: 30rpx;
+  color: var(--text-primary);
   box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
 }
 
 .btn-primary {
   width: 100%;
   height: 88rpx;
-  background: #390039;
-  color: #fff;
-  border-radius: 12rpx;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+  color: var(--gold-primary);
+  border: 2rpx solid var(--gold-primary);
+  border-radius: 4rpx;
   font-size: 32rpx;
   margin-top: 32rpx;
-  border: none;
+  letter-spacing: 6rpx;
 }
 
 .btn-primary::after {
   border: none;
 }
 
+.btn-primary:active {
+  background: var(--gold-primary);
+  color: var(--bg-primary);
+}
+
 .switch-mode {
   text-align: center;
   margin-top: 32rpx;
-  color: #390039;
+  color: var(--gold-primary);
   font-size: 28rpx;
 }
 
@@ -115,5 +138,6 @@
 
 .tips-text {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-muted);
+  letter-spacing: 1rpx;
 }
